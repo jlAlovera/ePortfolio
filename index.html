@@ -1,0 +1,462 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Portfolio - J.L. Alovera</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0b0f19;
+      --surface:  #111827;
+      --card:     #1a2235;
+      --accent1:  #7c3aed;
+      --accent2:  #06b6d4;
+      --accent3:  #f59e0b;
+      --text:     #e2e8f0;
+      --muted:    #94a3b8;
+      --border:   #1e2d45;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.1rem 6%;
+      background: rgba(11,15,25,0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul a {
+      text-decoration: none; color: var(--muted); font-size: .9rem;
+      font-weight: 500; transition: color .25s;
+    }
+    nav ul a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; text-align: center;
+      padding: 0 6%; padding-top: 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 50%, rgba(124,58,237,.18) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 80% 30%, rgba(6,182,212,.14) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .badge {
+      display: inline-block;
+      padding: .35rem 1rem;
+      border: 1px solid rgba(124,58,237,.5);
+      border-radius: 999px;
+      font-size: .78rem; font-weight: 600;
+      letter-spacing: .08em; text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 1.5rem;
+      background: rgba(124,58,237,.08);
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--accent1) 0%, var(--accent2) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      max-width: 560px; color: var(--muted); font-size: 1.1rem;
+      margin-bottom: 2.5rem;
+    }
+    .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    .btn {
+      padding: .75rem 2rem; border-radius: 8px;
+      font-size: .95rem; font-weight: 600;
+      cursor: pointer; text-decoration: none; transition: all .25s;
+      display: inline-block;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      color: #fff; border: none;
+      box-shadow: 0 0 24px rgba(124,58,237,.4);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 32px rgba(124,58,237,.55); }
+    .btn-outline {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent2); color: var(--accent2); }
+
+    /* ── FLOATING AVATAR ── */
+    .avatar-wrap {
+      margin-top: 4rem;
+      position: relative; display: inline-block;
+    }
+    .avatar {
+      width: 160px; height: 160px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+      box-shadow: 0 0 60px rgba(124,58,237,.35);
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-14px); }
+    }
+    .avatar-ring {
+      position: absolute; inset: -10px; border-radius: 50%;
+      border: 2px dashed rgba(124,58,237,.4);
+      animation: spin 18s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 6%; }
+    .section-label {
+      font-size: .78rem; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--accent2); margin-bottom: .6rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      margin-bottom: 1rem;
+    }
+    .section-sub { color: var(--muted); max-width: 520px; margin-bottom: 3rem; }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    }
+    .about-img {
+      width: 100%;
+      max-width: 550px;
+      height: 550px;
+      object-fit: cover;
+      border-radius: 50%; overflow: hidden;
+      background: linear-gradient(135deg, var(--card), var(--surface));
+      border: 1px solid var(--border);
+      padding: 3rem; text-align: center; font-size: 7rem;
+      box-shadow: 0 0 60px rgba(6,182,212,.08);
+    }
+    .skills-list { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+    .skill-tag {
+      padding: .35rem .9rem; border-radius: 6px;
+      font-size: .82rem; font-weight: 500;
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--muted); transition: all .2s;
+    }
+    .skill-tag:hover { border-color: var(--accent1); color: var(--text); }
+
+    /* ── PROJECTS ── */
+    .projects { background: var(--surface); }
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.8rem;
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+      position: relative; overflow: hidden;
+    }
+    .project-card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      opacity: 0; transition: opacity .25s;
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(0,0,0,.35);
+      border-color: rgba(124,58,237,.35);
+    }
+    .project-card:hover::before { opacity: 1; }
+    .project-icon { font-size: 2.4rem; margin-bottom: 1rem; }
+    .project-title { font-weight: 700; font-size: 1.1rem; margin-bottom: .5rem; }
+    .project-desc { color: var(--muted); font-size: .9rem; margin-bottom: 1.2rem; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .project-tag {
+      font-size: .75rem; padding: .2rem .7rem; border-radius: 999px;
+      background: rgba(124,58,237,.15); color: var(--accent2); font-weight: 500;
+    }
+    .project-links { display: flex; gap: 1rem; margin-top: 1.2rem; }
+    .project-link {
+      font-size: .82rem; font-weight: 600; color: var(--muted);
+      text-decoration: none; transition: color .2s;
+    }
+    .project-link:hover { color: var(--accent2); }
+
+    /* ── CERTIFICATIONS TIMELINE ── */
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent1), var(--accent2), transparent);
+    }
+    .timeline-item { position: relative; margin-bottom: 2.5rem; }
+    .timeline-dot {
+      position: absolute; left: -2.5rem; top: .2rem;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--accent1); border: 2px solid var(--bg);
+      box-shadow: 0 0 8px var(--accent1);
+    }
+    .timeline-period { font-size: .8rem; color: var(--accent2); font-weight: 600; margin-bottom: .3rem; }
+    .timeline-role { font-weight: 700; font-size: 1.05rem; }
+    .timeline-company { color: var(--muted); font-size: .9rem; margin-bottom: .5rem; }
+    .timeline-desc { color: var(--muted); font-size: .9rem; }
+
+    /* ── CONTACT ── */
+    .contact { background: var(--surface); }
+    .contact-inner {
+      max-width: 620px; margin: 0 auto; text-align: center;
+    }
+    .contact-links { display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; margin-top: 2rem; }
+    .contact-link {
+      display: flex; align-items: center; gap: .6rem;
+      padding: .75rem 1.4rem; border-radius: 10px;
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--text); text-decoration: none; font-weight: 500; font-size: .9rem;
+      transition: all .25s;
+    }
+    .contact-link:hover { border-color: var(--accent1); color: var(--accent2); transform: translateY(-3px); }
+    .contact-icon { font-size: 1.2rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center; padding: 2rem; color: var(--muted);
+      font-size: .83rem; border-top: 1px solid var(--border);
+    }
+    footer span {
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; }
+      nav ul { gap: 1.2rem; }
+      .hero h1 { font-size: 2.4rem; }
+    }
+    a:link{
+    text-decoration: none;
+    }
+    .hyperlink:link{
+    color: white
+    }
+    .hyperlink:visited{
+    color: white;
+    }
+    .hyperlink:hover{
+    text-decoration: none;
+    border-bottom: 2px solid white;
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">JLA.</div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#experience">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="badge">✦ Available for hire</div>
+  <h1>Creative <span>Developer</span><br/>& Designer</h1>
+  <p>I craft beautiful digital experiences — from pixel-perfect interfaces to scalable frontend systems.</p>
+  <div class="btn-group">
+    <a href="#projects" class="btn btn-primary">View My Work</a>
+    <a href="#contact" class="btn btn-outline">Get In Touch</a>
+  </div>
+  <div class="avatar-wrap">
+    <div class="avatar-ring"></div>
+    <div class="avatar"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <img class="about-img" src="images/Image for portfolio.png" alt="John Lawrence Alovera"/>
+    <div>
+      <div class="section-label">About Me</div>
+      <h2 class="section-title">Turning ideas into<br/>digital reality</h2>
+      <p style="color:var(--muted); margin-bottom:1rem;">
+        Hey! I'm <strong style="color:var(--text)">John Lawrence Alovera</strong>, a BS in Computer Science student
+            at Mapúa Malayan Colleges Mindanao, currently
+            in my 3rd Year. I am a passionate designer in graphic
+            design dedicated to crafting intuitive and visually
+            captivating user experiences that positively
+            impact the digital world. Driven to merge aesthetic appeal with usability, I
+            continually strive to design interfaces that are as
+            engaging as they are user-friendly.
+      </p>
+      <p style="color:var(--muted);">
+        When I'm not deploying codes, you'll find me playing table tennis, exploring graphic design techniques, or diving deep into the latest AI tech updates.
+      </p>
+      <div class="skills-list">
+        <span class="skill-tag">React</span>
+        <span class="skill-tag">Tailwind</span>
+        <span class="skill-tag">Node.js</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">MySQL</span>
+        <span class="skill-tag">Figma</span>
+        <span class="skill-tag">AWS</span>
+        <span class="skill-tag">Java</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="projects">
+  <div class="section-label">Featured Work</div>
+  <h2 class="section-title">Projects I'm proud of</h2>
+  <p class="section-sub">A selection of personal and client projects spanning design, engineering, and product thinking.</p>
+
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-icon">🏓</div>
+      <div class="project-title">PyPong</div>
+      <div class="project-desc">A Python project in Computer Programming Concepts 1 wherein it is a pong-inspired game created using Pygame.</div>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">Pygame</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/jlAlovera/PyPong" target="_blank" class="project-link">⭐ GitHub</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">🥐</div>
+      <div class="project-title">BakeTrack</div>
+      <div class="project-desc">Bake Track is an Object Oriented Programming project made to address the production and inventory tracking of our groupmate's bakery business.</div>
+      <div class="project-tags">
+        <span class="project-tag">MySQL</span>
+        <span class="project-tag">Java</span>
+        <span class="project-tag">JavaFX</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/jlAlovera/BakeTrack" target="_blank" class="project-link">⭐ GitHub</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">💻</div>
+      <div class="project-title">Welons Inventory Management System</div>
+      <div class="project-desc">Welons Inventory Management System is an Information Management project created to solve the inventory tracking management of Welons Philippines Corporation.</div>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">MySQL</span>
+        <span class="project-tag">PHP</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/QuijadaH/infomgt-welons/blob/main/templates/base.html" target="_blank" class="project-link">⭐ GitHub</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">💧</div>
+      <div class="project-title">AquaAligned</div>
+      <div class="project-desc">AquaAligned is an IoT Water and Temperature Level Monitoring System designed to monitor real-time water and temperature levels of water tanks and reservoirs.</div>
+      <div class="project-tags">
+        <span class="project-tag">Firebase</span>
+        <span class="project-tag">Arduino</span>
+        <span class="project-tag">React</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/jlAlovera/Aqua-Aligned.git" target="_blank" class="project-link">⭐ GitHub</a>
+      </div>
+    </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="experience">
+  <div class="section-label">Certifications</div>
+  <h2 class="section-title">Credentials & Certifications</h2>
+  <p class="section-sub">Recognized credentials that reflect my commitment to continuous learning and professional growth.</p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">2026</div>
+      <div class="timeline-role"><a class = "hyperlink" href = "https://credly.com/badges/01fbfe52-2cbb-4fe1-bdd3-61a7046e23f7/public_url" target="_blank">AWS Certified AI Practitioner</a></div>
+      <div class="timeline-company">Amazon Web Services</div>
+      <div class="timeline-desc">Validates in-demand knowledge of artificial intelligence (AI), machine learning (ML), and generative AI concepts and use cases.</div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">2025</div>
+      <div class="timeline-role"><a class = "hyperlink" href = "https://credly.com/badges/df82e82d-2d90-4bf0-b3d3-585bc5f33231/public_url" target="_blank">IT Specialist - Data Analytics</a></div>
+      <div class="timeline-company">Certiport</div>
+      <div class="timeline-desc">Certified to prove introductory knowledge of how to responsibly manipulate, analyze and communicate data analysis findings.</div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="contact-inner">
+    <div class="section-label">Let's Talk</div>
+    <h2 class="section-title">Open to new opportunities</h2>
+    <p style="color:var(--muted); margin-bottom:.5rem;">
+      Whether you have a project in mind, want to collaborate, or just say hello — my inbox is always open. ✌️
+    </p>
+    <div class="contact-links">
+      <a href="https://linkedin.com/in/john-lawrence-alovera-b76463390" target="_blank" class="contact-link">
+        <span class="contact-icon">💼</span> LinkedIn
+      </a>
+      <a href="https://github.com/jlAlovera" target="_blank" class="contact-link">
+        <span class="contact-icon">🐙</span> GitHub
+      </a>
+      <a href="https://orcid.org/0009-0003-9160-6162" target="_blank" class="contact-link">
+        <span class="contact-icon">📗</span> Orcid
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  Designed & built by <span>John Lawrence S. Alovera</span> · © 2026 · All rights reserved
+</footer>
+
+</body>
+</html>
